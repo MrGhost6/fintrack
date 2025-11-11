@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --card-bg: #ffffff; /* default card background */
+  --card-foreground: #0f172a; /* stronger text for cards */
+  --card-muted: #475569; /* muted but readable */
 }
 
 @theme inline {
@@ -24,3 +27,50 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* subtle animations used across the app */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 420ms cubic-bezier(.2,.9,.2,1) both;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* nicer focus style for form inputs */
+.ft-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.08);
+  border-color: #3b82f6;
+}
+
+/* small card hover lift */
+.card-hover { transition: transform .18s ease, box-shadow .18s ease; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(15,23,42,0.08); }
+
+/* Card utility to ensure readable backgrounds and text inside cards */
+.ft-card {
+  background: var(--card-bg);
+  color: var(--card-foreground);
+}
+
+/* make muted text inside cards more readable (override light utility classes) */
+.ft-card .text-gray-600,
+.ft-card .text-gray-500,
+.ft-card .text-gray-400 {
+  color: var(--card-muted) !important;
+}
+
+/* also ensure borders inside cards are visible */
+.ft-card .border-gray-100 { border-color: rgba(15,23,42,0.04) !important; }
